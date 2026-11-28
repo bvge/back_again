@@ -1,0 +1,8 @@
+﻿DG Powerhouse | Solar planning checklist
+
+- List the equipment you need to keep running during an outage.
+- Record the wattage and desired runtime of each item.
+- Flag equipment with high startup demand, such as pumps and compressors.
+- Note your location, available roof space, shading and typical outage duration.
+- Ask the installer to confirm equipment compatibility, usable battery capacity,
+  expected runtime, warranty coverage and the full installed cost.

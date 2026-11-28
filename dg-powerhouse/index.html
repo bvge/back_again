@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore solar, battery storage and hybrid inverter options for homes and businesses with DG Powerhouse.">
+<title>DG Powerhouse | Solar &amp; Energy Storage</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="DG Powerhouse home"><img src="dg-logo.png" width="135" height="188" alt="DG Powerhouse"></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Main navigation"><a href="#products">Products</a><a href="#solutions">Solutions</a><a href="#resources">Resources</a><a href="#faq">FAQs</a></nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+      <a class="button small header-cta" href="#quote">Plan my system</a>
+    </div>
+  </div>
+</header>
+<div class="cart-widget">
+  <button class="view-cart" type="button" aria-expanded="false" aria-controls="accessory-cart" hidden>
+    <svg class="cart-icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.5 3.5h2.4l2.5 11.2h11.7l2.1-8H5.6"/>
+      <circle cx="9" cy="19" r="1.3"/>
+      <circle cx="17.5" cy="19" r="1.3"/>
+    </svg>
+    <span class="cart-count">0</span>
+  </button>
+  <section id="accessory-cart" class="accessory-cart" aria-labelledby="cart-title" hidden>
+    <div class="cart-heading">
+      <h3 id="cart-title">Accessories cart</h3>
+      <button class="cart-close" type="button" aria-label="Close cart">&times;</button>
+    </div>
+    <ul class="cart-items"></ul>
+    <p class="cart-summary"></p>
+    <a class="button cart-checkout" href="https://wa.me/2348027392157">Pay via WhatsApp</a>
+  </section>
+  <p class="cart-status" role="status"></p>
+</div>
+<main id="main">
+  <section class="hero">
+    <div class="hero-scene" aria-hidden="true">
+      <div class="hero-photo">
+        <img src="hero-house-off.png" alt="" fetchpriority="high">
+        <img class="hero-lights-on" src="hero-house.png" alt="">
+      </div>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy"><p class="eyebrow"><span></span> SOLAR &amp; ENERGY STORAGE</p><h1>Power your day.<br><em>Own your energy.</em></h1><p>Explore solar, battery storage and hybrid inverters for homes and businesses in Nigeria.</p><div class="actions"><a class="button" href="#products">Explore products</a><a class="button outline" href="#quote">Plan my system</a></div></div>
+    </div>
+  </section>
+  <section class="benefits" aria-label="System benefits">
+    <div class="wrap benefit-grid">
+      <div><span aria-hidden="true">☀</span><div><h2>Generate</h2><p>Make use of daytime sunlight.</p></div></div>
+      <div><span aria-hidden="true">▣</span><div><h2>Store</h2><p>Keep energy for when you need it.</p></div></div>
+      <div><span aria-hidden="true">ϟ</span><div><h2>Manage</h2><p>Bring solar and backup together.</p></div></div>
+    </div>
+  </section>
+  <section id="products" class="section wrap">
+    <p class="eyebrow"><span></span> PRODUCT CATALOG</p><h2>Build your solar system</h2><p class="intro">Browse example solar plans, batteries, hybrid inverters, panels and accessories. Confirm equipment and availability before ordering.</p>
+    <div class="filters" role="group" aria-label="Filter products">
+      <button aria-pressed="true" data-filter="plan">Solar plans</button><button aria-pressed="false" data-filter="battery">Batteries</button><button aria-pressed="false" data-filter="inverter">Inverters</button><button aria-pressed="false" data-filter="solar">Solar panels</button><button aria-pressed="false" data-filter="accessory">Accessories</button>
+    </div>
+    <div class="cards">
+      <article class="card" data-category="battery" hidden><div class="product-art" aria-hidden="true"><div class="device battery"></div></div><div class="card-body"><p class="type">BATTERY STORAGE</p><h3>5 kWh lithium battery</h3><p>A starting point for backing up selected household essentials.</p><a href="#quote" data-product="5 kWh lithium battery">Add to enquiry</a></div></article>
+      <article class="card" data-category="inverter" hidden><div class="product-art" aria-hidden="true"><div class="device inverter"></div></div><div class="card-body"><p class="type">HYBRID INVERTER</p><h3>5 kVA hybrid inverter</h3><p>Coordinate compatible solar panels, battery storage and grid power.</p><a href="#quote" data-product="5 kVA hybrid inverter">Add to enquiry</a></div></article>
+      <article class="card" data-category="solar" hidden><div class="product-art" aria-hidden="true"><div class="device panel"></div></div><div class="card-body"><p class="type">SOLAR PANELS</p><h3>Monocrystalline solar panel</h3><p>Generate electricity during daylight for direct use or battery charging.</p><a href="#quote" data-product="Monocrystalline solar panel">Add to enquiry</a></div></article>
+      <article class="card" data-category="battery" hidden><div class="product-art" aria-hidden="true"><div class="device battery large"></div></div><div class="card-body"><p class="type">BATTERY STORAGE</p><h3>10 kWh lithium battery</h3><p>Consider a larger storage configuration for longer backup needs.</p><a href="#quote" data-product="10 kWh lithium battery">Add to enquiry</a></div></article>
+      <article class="card" data-category="plan">
+        <div class="product-art" aria-hidden="true"><div class="device plan"></div></div>
+        <div class="card-body">
+          <p class="type">SOLAR PLAN</p>
+          <h3>Essential backup</h3>
+          <p>Plan backup for lighting, phone charging and your Wi-Fi router.</p>
+          <a href="#quote" data-product="Essential backup">Add to enquiry</a>
+        </div>
+      </article>
+      <article class="card" data-category="plan">
+        <div class="product-art" aria-hidden="true"><div class="device plan"></div></div>
+        <div class="card-body">
+          <p class="type">SOLAR PLAN</p>
+          <h3>Home office</h3>
+          <p>Cover your laptop, monitor and internet equipment during outages.</p>
+          <a href="#quote" data-product="Home office">Add to enquiry</a>
+        </div>
+      </article>
+      <article class="card" data-category="plan">
+        <div class="product-art" aria-hidden="true"><div class="device plan"></div></div>
+        <div class="card-body">
+          <p class="type">SOLAR PLAN</p>
+          <h3>Apartment solar</h3>
+          <p>Plan around limited panel space and the appliances you use most.</p>
+          <a href="#quote" data-product="Apartment solar">Add to enquiry</a>
+        </div>
+      </article>
+      <article class="card" data-category="plan">
+        <div class="product-art" aria-hidden="true"><div class="device plan"></div></div>
+        <div class="card-body">
+          <p class="type">SOLAR PLAN</p>
+          <h3>Family home</h3>
+          <p>Prioritize lighting, refrigeration and fans across the home.</p>
+          <a href="#quote" data-product="Family home">Add to enquiry</a>
+        </div>
+      </article>
+      <article class="card" data-category="plan">
+        <div class="product-art" aria-hidden="true"><div class="device plan"></div></div>
+        <div class="card-body">
+          <p class="type">SOLAR PLAN</p>
+          <h3>Extended home backup</h3>
+          <p>Plan for longer outages or more appliances running together.</p>
+          <a href="#quote" data-product="Extended home backup">Add to enquiry</a>
+        </div>
+      </article>
+      <article class="card" data-category="plan">
+        <div class="product-art" aria-hidden="true"><div class="device plan"></div></div>
+        <div class="card-body">
+          <p class="type">SOLAR PLAN</p>
+          <h3>Small shop</h3>
+          <p>Build around lighting, point-of-sale equipment and other shop essentials.</p>
+          <a href="#quote" data-product="Small shop">Add to enquiry</a>
+        </div>
+      </article>
+      <article class="card" data-category="plan">
+        <div class="product-art" aria-hidden="true"><div class="device plan"></div></div>
+        <div class="card-body">
+          <p class="type">SOLAR PLAN</p>
+          <h3>Business continuity</h3>
+          <p>Identify the equipment your team needs to keep working during outages.</p>
+          <a href="#quote" data-product="Business continuity">Add to enquiry</a>
+        </div>
+      </article>
+      <article class="card" data-category="plan">
+        <div class="product-art" aria-hidden="true"><div class="device plan"></div></div>
+        <div class="card-body">
+          <p class="type">SOLAR PLAN</p>
+          <h3>Custom solar system</h3>
+          <p>Plan around your equipment, available roof space and desired backup time.</p>
+          <a href="#quote" data-product="Custom solar system">Add to enquiry</a>
+        </div>
+      </article>
+      <article class="card" data-category="accessory" hidden>
+        <div class="product-art product-photo">
+          <img src="distilled-water-25-litres.png" alt="DG Powerhouse distilled water keg labeled 25 litres" loading="lazy" decoding="async">
+        </div>
+        <div class="card-body">
+          <p class="type">25 LITRES</p>
+          <h3>Distilled water</h3>
+          <p class="product-price" data-unit-price="25000">&#8358;25,000 per keg</p>
+          <p class="product-includes">Includes a funnel and a hose.</p>
+          <p class="product-total" role="status">Total <strong>&#8358;25,000</strong></p>
+          <p class="product-quantity-label" id="water-quantity-label">Quantity</p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-labelledby="water-quantity-label">
+              <button type="button" data-step="-1" aria-label="Decrease distilled water quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase distilled water quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Distilled water (25 litres per keg)" data-max-cart-quantity="10" disabled>Add to cart</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="accessory" hidden>
+        <div class="product-art" aria-hidden="true"><div class="device accessory"></div></div>
+        <div class="card-body">
+          <p class="type">ACCESSORY</p>
+          <h3>Solar PV cable</h3>
+          <p class="product-price">Price to confirm</p>
+          <p class="product-includes">Connect solar equipment with cable sized for your installation.</p>
+          <p class="product-quantity-label" id="solar-pv-cable-quantity">Quantity</p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-labelledby="solar-pv-cable-quantity">
+              <button type="button" data-step="-1" aria-label="Decrease Solar PV cable quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase Solar PV cable quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Solar PV cable" disabled>Add to cart</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="accessory" hidden>
+        <div class="product-art product-photo surge-photo">
+          <img src="surge-protector.jpg" alt="CNC YCS6-B AC surge protector" width="3333" height="3333" loading="lazy" decoding="async">
+        </div>
+        <div class="card-body">
+          <p class="type">ACCESSORY</p>
+          <h3>Surge protector device</h3>
+          <p class="product-price" data-unit-price="15000">&#8358;15,000</p>
+          <p class="product-includes">Helps guard against voltage spikes.</p>
+          <fieldset class="spd-options">
+            <legend>Type</legend>
+            <label><input type="radio" name="spd-type" value="AC" checked> AC</label>
+            <label><input type="radio" name="spd-type" value="DC"> DC</label>
+          </fieldset>
+          <p class="product-total" role="status">Total <strong>&#8358;15,000</strong></p>
+          <p class="product-quantity-label" id="surge-protector-device-quantity">Quantity</p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-labelledby="surge-protector-device-quantity">
+              <button type="button" data-step="-1" aria-label="Decrease Surge protector device quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase Surge protector device quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Surge protector device" disabled>Add to cart</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="accessory" hidden>
+        <div class="product-art" aria-hidden="true"><div class="device accessory"></div></div>
+        <div class="card-body">
+          <p class="type">ACCESSORY</p>
+          <h3>Panel mounting kit</h3>
+          <p class="product-price">Price to confirm</p>
+          <p class="product-includes">Select hardware suited to your panels and roof type.</p>
+          <p class="product-quantity-label" id="panel-mounting-kit-quantity">Quantity</p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-labelledby="panel-mounting-kit-quantity">
+              <button type="button" data-step="-1" aria-label="Decrease Panel mounting kit quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase Panel mounting kit quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Panel mounting kit" disabled>Add to cart</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="solutions" class="section dark"><div class="wrap split">
+    <div><p class="eyebrow"><span></span> SOLUTIONS</p><h2>Start with what needs to stay on</h2><p class="intro">The right setup depends on the equipment you use, how much power it draws and how long you need it to run.</p></div>
+    <div class="use-cases"><article><h3>Homes</h3><p>List essentials such as lighting, refrigeration, fans and your internet router.</p></article><article><h3>Businesses</h3><p>Identify critical equipment, operating hours and the cost of downtime.</p></article></div>
+  </div></section>
+  <section id="resources" class="section wrap"><p class="eyebrow"><span></span> RESOURCES</p><h2>Prepare for a solar quote</h2><p class="intro">Gather the information an installer needs to size your system and compare equipment.</p><a class="button" href="solar-planning-checklist.txt" download>Download planning checklist</a></section>
+  <section id="faq" class="section tint"><div class="wrap split"><div><p class="eyebrow"><span></span> SUPPORT</p><h2>Frequently asked questions</h2></div><div class="faq">
+    <details><summary>Can I start with a battery and add solar later?</summary><p>Some systems support this. Confirm that the inverter, batteries and planned solar array are compatible before buying equipment.</p></details>
+    <details><summary>What is the difference between kWh and kVA?</summary><p>kWh measures stored or used energy. kVA measures apparent power. Check the inverter’s real power rating in kW when comparing it with your equipment’s demand.</p></details>
+    <details><summary>How much battery capacity do I need?</summary><p>Record the power draw and expected runtime for each essential appliance. An installer can use those estimates to account for usable battery capacity and system losses.</p></details>
+  </div></div></section>
+  <section id="quote" class="section dark"><div class="wrap split"><div><p class="eyebrow"><span></span> SYSTEM ENQUIRY</p><h2>Plan your setup</h2><p class="intro">Create a summary of your power needs to share with your installer.</p></div>
+    <form id="enquiry"><label for="location">City or area</label><input id="location" name="location" required placeholder="e.g. Lagos"><label for="product">Product or system</label><select id="product" name="product"><option>Help me choose a system</option><option>5 kWh lithium battery</option><option>5 kVA hybrid inverter</option><option>Monocrystalline solar panel</option><option>10 kWh lithium battery</option><optgroup label="Solar plans"><option>Essential backup</option><option>Home office</option><option>Apartment solar</option><option>Family home</option><option>Extended home backup</option><option>Small shop</option><option>Business continuity</option><option>Custom solar system</option></optgroup><optgroup label="Accessories"><option>Solar PV cable</option><option>AC surge protector device</option><option>Panel mounting kit</option><option>DC surge protection device</option></optgroup></select><label for="needs">What do you need to power?</label><textarea id="needs" name="needs" required rows="3" placeholder="List your equipment and how long it needs to run."></textarea><button class="button" type="submit">Download enquiry</button><p class="feedback" role="status"></p></form>
+  </div></section>
+</main>
+<footer class="wrap footer"><a class="brand" href="#"><img src="dg-logo.png" width="135" height="188" alt="DG Powerhouse"></a><p>Solar, battery storage and hybrid inverters.</p><a href="#main">Back to top</a></footer>
+</body>
+</html>
