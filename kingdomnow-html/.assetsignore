@@ -1,0 +1,8 @@
+wrangler.jsonc
+README.txt
+*.php
+.git/
+node_modules/
+.env*
+.vscode/
+.assetsignore

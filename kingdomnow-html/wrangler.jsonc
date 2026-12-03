@@ -1,0 +1,13 @@
+{
+  "name": "dry-heart-609d",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./"
+  },
+  "routes": [
+    {
+      "pattern": "kingdomnowcleaning.com",
+      "custom_domain": true
+    }
+  ]
+}

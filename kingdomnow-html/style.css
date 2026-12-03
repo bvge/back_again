@@ -791,34 +791,53 @@
 }
 
 .pricing-viewer-close button {
+  position: relative;
   width: 44px;
   height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
   color: #fff;
-  font: 700 34px/1 sans-serif;
-  -webkit-text-stroke: 1px var(--navy2);
-  text-shadow: 0 1px 3px var(--navy2);
   cursor: pointer;
 }
 
+.pricing-viewer-close button::before,
+.pricing-viewer-close button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 24px;
+  height: 3px;
+  margin: auto;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.pricing-viewer-close button::before {
+  transform: rotate(45deg);
+}
+
+.pricing-viewer-close button::after {
+  transform: rotate(-45deg);
+}
+
 .pricing-viewer {
-  --image-height-limit: 94vh;
+  --viewer-height-limit: 94vh;
+  --close-row-height: 48px;
   width: fit-content;
   max-width: none;
+  max-height: none;
   margin: auto;
   padding: 0;
   border: 0;
-  background: var(--navy2);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
-  overflow: hidden;
+  background: transparent;
+  overflow: visible;
   touch-action: manipulation;
 }
 
 @supports (height: 1dvh) {
   .pricing-viewer {
-    --image-height-limit: 94dvh;
+    --viewer-height-limit: 94dvh;
   }
 }
 
@@ -827,14 +846,15 @@
 }
 
 .pricing-viewer-close {
-  position: absolute;
-  top: 4px;
-  right: 4px;
+  display: flex;
+  justify-content: flex-end;
+  height: var(--close-row-height);
   margin: 0;
 }
 
 .pricing-viewer > img {
   display: block;
-  width: min(788px, 96vw, calc(var(--image-height-limit) * 1199 / 1312));
+  width: min(788px, 96vw, calc((var(--viewer-height-limit) - var(--close-row-height)) * 1199 / 1312));
   height: auto;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
 }
