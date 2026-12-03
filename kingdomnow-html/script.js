@@ -144,28 +144,3 @@ galleryViewer.addEventListener('keydown', event => {
     showViewerPhoto(viewerIndex + direction, direction);
   }
 });
-
-const form = document.getElementById('quoteForm');
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  const button = form.querySelector('button[type="submit"]');
-  const status = form.querySelector('.form-message');
-  if (button.disabled) return;
-
-  button.disabled = true;
-  status.textContent = 'Sending your request…';
-  try {
-    const response = await fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-    });
-    const result = await response.json();
-    if (!response.ok || result.ok !== true) throw new Error('Quote submission failed');
-    form.reset();
-    status.textContent = 'Thanks! Your quote request was submitted. We’ll be in touch soon.';
-  } catch {
-    status.textContent = 'We couldn’t send your request. Please try again or call +1 317-668-9274.';
-  } finally {
-    button.disabled = false;
-  }
-});
