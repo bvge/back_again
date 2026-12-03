@@ -146,9 +146,7 @@ galleryViewer.addEventListener('keydown', event => {
 });
 
 const pricingViewer = document.getElementById('pricing-viewer');
-const pricingImage = pricingViewer.querySelector('.pricing-viewer-image');
 
 document.getElementById('pricing-zoom').addEventListener('click', () => {
   pricingViewer.showModal();
-  pricingImage.scrollTo(0, 0);
 });

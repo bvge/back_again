@@ -3,7 +3,7 @@ KINGDOMNOW CLEANING SERVICES — STATIC WEBSITE
 Files:
 - index.html: page content and structure
 - style.css: styling and responsive layouts
-- script.js: mobile menu and quote form interaction
+- script.js: mobile menu and site interactions
 - images/kingdomnow-logo.jpeg: supplied company logo
 
 OPEN IN WINDOWS VS CODE
@@ -13,5 +13,5 @@ OPEN IN WINDOWS VS CODE
 
 BEFORE PUBLISHING
 - Add the business phone number and service locations in the footer/contact section.
-- Deploy send-quote.php alongside index.html on PHP-enabled Hostinger hosting. The form uses the hosting server's PHP mail function to send requests to Info@kingdomnowcleaning.org. Submit a test request on the hosted site and confirm it arrives in that inbox.
+- Submit a test request through the embedded Jobber form and confirm it appears in Jobber.
 - Replace stock photos and update service descriptions to match the actual business.
