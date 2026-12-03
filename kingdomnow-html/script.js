@@ -146,7 +146,62 @@ galleryViewer.addEventListener('keydown', event => {
 });
 
 const pricingViewer = document.getElementById('pricing-viewer');
+const pricingViewport = pricingViewer.querySelector('.pricing-image-viewport');
+const pricingImage = pricingViewport.querySelector('img');
+let pricingScale = 1;
+let pricingOffsetX = 0;
+let pricingOffsetY = 0;
+let previousPricingTouch = null;
+
+function updatePricingImage() {
+  const { width, height } = pricingViewport.getBoundingClientRect();
+  pricingOffsetX = Math.min(0, Math.max(width * (1 - pricingScale), pricingOffsetX));
+  pricingOffsetY = Math.min(0, Math.max(height * (1 - pricingScale), pricingOffsetY));
+  pricingImage.style.transform = `translate(${pricingOffsetX}px, ${pricingOffsetY}px) scale(${pricingScale})`;
+}
+
+function getPricingTouch(touches) {
+  const first = touches[0];
+  const second = touches[1];
+  if (!first) return null;
+
+  const { left, top } = pricingViewport.getBoundingClientRect();
+  return {
+    x: (first.clientX + (second?.clientX ?? first.clientX)) / 2 - left,
+    y: (first.clientY + (second?.clientY ?? first.clientY)) / 2 - top,
+    distance: second ? Math.hypot(second.clientX - first.clientX, second.clientY - first.clientY) : 0,
+  };
+}
+
+for (const type of ['touchstart', 'touchend', 'touchcancel']) {
+  pricingViewport.addEventListener(type, event => {
+    previousPricingTouch = getPricingTouch(event.targetTouches);
+  });
+}
+
+pricingViewport.addEventListener('touchmove', event => {
+  if (event.cancelable) event.preventDefault();
+
+  const touch = getPricingTouch(event.targetTouches);
+  const previous = previousPricingTouch;
+  previousPricingTouch = touch;
+  if (!touch || !previous) return;
+
+  const nextScale = touch.distance && previous.distance
+    ? Math.min(5, Math.max(1, pricingScale * touch.distance / previous.distance))
+    : pricingScale;
+  const scaleChange = nextScale / pricingScale;
+  pricingOffsetX = touch.x - (previous.x - pricingOffsetX) * scaleChange;
+  pricingOffsetY = touch.y - (previous.y - pricingOffsetY) * scaleChange;
+  pricingScale = nextScale;
+  updatePricingImage();
+}, { passive: false });
 
 document.getElementById('pricing-zoom').addEventListener('click', () => {
+  pricingScale = 1;
+  pricingOffsetX = 0;
+  pricingOffsetY = 0;
+  previousPricingTouch = null;
   pricingViewer.showModal();
+  updatePricingImage();
 });

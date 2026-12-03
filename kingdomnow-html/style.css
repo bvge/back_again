@@ -852,9 +852,15 @@
   margin: 0;
 }
 
-.pricing-viewer > img {
+.pricing-image-viewport {
+  overflow: hidden;
+  touch-action: none;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+}
+
+.pricing-image-viewport > img {
   display: block;
   width: min(788px, 96vw, calc((var(--viewer-height-limit) - var(--close-row-height)) * 1199 / 1312));
   height: auto;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+  transform-origin: top left;
 }
