@@ -796,9 +796,10 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--navy2);
-  font: 28px/1 sans-serif;
-  text-shadow: 0 0 3px white;
+  color: #fff;
+  font: 700 34px/1 sans-serif;
+  -webkit-text-stroke: 1px var(--navy2);
+  text-shadow: 0 1px 3px var(--navy2);
   cursor: pointer;
 }
 
