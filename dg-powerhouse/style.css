@@ -227,6 +227,7 @@ form button:hover { background: #a71f1f; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
+  .hero { --power-cycle: 4s; }
   .wrap { width: calc(100% - 36px); }
   .nav { min-height: 66px; gap: 8px; }
   .menu { margin-inline-start: auto; }
