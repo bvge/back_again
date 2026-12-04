@@ -240,9 +240,29 @@ form button:hover { background: #a71f1f; }
   .hero-inner { min-height: 520px; }
   .hero-scene { --photo-x: 44%; }
   .hero::after { background: linear-gradient(90deg, #0a1324ec, #0a132473), linear-gradient(0deg, #0a132444, transparent 50%); }
-  .split, .benefit-grid { grid-template-columns: 1fr; }
-  .benefit-grid > div { padding: 10px 0; border: 0; }
-  .benefit-grid > div + div { border-top: 1px solid #16304140; }
+  .split { grid-template-columns: 1fr; }
+  .benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .benefit-grid > div { align-items: flex-start; gap: 4px; padding: 4px 6px; }
+  .benefit-grid h2 { font-size: .9rem; }
+  .benefit-grid p { font-size: .8rem; }
+  .benefit-grid span { font-size: 1rem; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .benefits { container-type: inline-size; overflow: clip; }
+  .benefit-grid {
+    width: max-content;
+    margin-inline: 0;
+    grid-template-columns: repeat(3, max-content);
+    animation: benefit-scroll 18s linear -4s infinite;
+  }
+  .benefit-grid > div { align-items: center; gap: 14px; padding: 8px 24px; }
+  .benefit-grid h2 { font-size: 1.12rem; }
+  .benefit-grid p { font-size: inherit; }
+  .benefit-grid span { font-size: 1.75rem; }
+}
+@keyframes benefit-scroll {
+  from { transform: translateX(100cqw); }
+  to { transform: translateX(-100%); }
 }
 @media (max-width: 415px) {
   .cards { grid-template-columns: 1fr; }
