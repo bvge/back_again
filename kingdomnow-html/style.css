@@ -917,3 +917,7 @@
   font-size: clamp(24px, 4vw, 36px);
   font-weight: 800;
 }
+
+.footer-mail {
+  margin-bottom: 17px;
+}
