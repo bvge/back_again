@@ -269,8 +269,6 @@
 
 .footer-contact h3 {
   font: 600 13px 'DM Sans', sans-serif;
-  letter-spacing: .12em;
-  text-transform: uppercase;
 }
 
 .footer-contact a,
@@ -279,6 +277,12 @@
   color: #c0cada;
   font-size: 15px;
   overflow-wrap: anywhere;
+}
+
+.footer-contact h3 a {
+  display: inline;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .footer-address {
