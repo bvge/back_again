@@ -25,11 +25,6 @@ filters.forEach(filter => filter.addEventListener('click', () => {
   });
 }));
 
-const product = document.querySelector('#product');
-document.querySelectorAll('[data-product]').forEach(link => link.addEventListener('click', () => {
-  product.value = link.dataset.product;
-}));
-
 const enquiry = document.querySelector('#enquiry');
 enquiry.addEventListener('submit', event => {
   event.preventDefault();
@@ -146,8 +141,8 @@ function updateCart() {
       updateCart();
       cartStatus.textContent = name + ' removed from cart.';
       const nextRemove = cartItems.querySelector('button');
-      const visibleAdd = document.querySelector('[data-category="accessory"]:not([hidden]) [data-cart-product]');
-      (nextRemove ?? visibleAdd ?? document.querySelector('[data-filter="accessory"]')).focus();
+      const visibleAdd = document.querySelector('[data-category]:not([hidden]) [data-cart-product]');
+      (nextRemove ?? visibleAdd ?? document.querySelector('[data-filter][aria-pressed="true"]'))?.focus();
     });
     row.append(details, remove);
     cartItems.append(row);
@@ -163,10 +158,10 @@ function updateCart() {
     ? (subtotal ? subtotalLine + '. ' : '') + 'Prices to confirm on WhatsApp.'
     : subtotalLine;
 
-  const message = ['Hello DG Powerhouse, I would like to order these accessories and arrange payment.', '', ...orderLines];
-  if (subtotal) message.push('', subtotalLine);
+  const message = ['Hello DG Powerhouse, I would like to order these items and arrange payment.', ...orderLines];
+  if (subtotal) message.push(subtotalLine);
   if (hasUnpricedItems) message.push(confirmPrice);
-  checkoutUrl.searchParams.set('text', message.join('\n'));
+  checkoutUrl.searchParams.set('text', message.join('\n\n'));
   cartCheckout.href = checkoutUrl.href;
 }
 
@@ -219,3 +214,43 @@ document.querySelectorAll('[data-cart-product]').forEach(button => {
     cartStatus.textContent = name + ' added to cart. Quantity in cart: ' + nextQuantity + '.';
   });
 });
+
+const technicianDialog = document.getElementById('technician');
+const technicianOpen = document.getElementById('technician-open');
+const technicianClose = technicianDialog.querySelector('.technician-close');
+if (typeof technicianDialog.showModal === 'function') {
+  technicianOpen.setAttribute('aria-haspopup', 'dialog');
+  technicianOpen.setAttribute('aria-controls', technicianDialog.id);
+  technicianOpen.addEventListener('click', event => {
+    event.preventDefault();
+    technicianDialog.showModal();
+  });
+  technicianClose.addEventListener('click', () => technicianDialog.close());
+}
+
+const technicianRequest = document.getElementById('technician-request');
+technicianRequest.addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = new FormData(technicianRequest);
+  const name = fields.get('customerName').trim();
+  const phone = fields.get('phone').trim();
+  const address = fields.get('address').trim();
+  const issue = fields.get('issue').trim();
+  const feedback = technicianRequest.querySelector('.feedback');
+  if (!name || !phone || !address || !issue) {
+    feedback.textContent = 'Please fill in all four fields.';
+    return;
+  }
+
+  const requestUrl = new URL(checkoutUrl.origin + checkoutUrl.pathname);
+  requestUrl.searchParams.set('text', [
+    'DG Powerhouse technician request',
+    'Name: ' + name,
+    'Phone: ' + phone,
+    'Location or address: ' + address,
+    'Issue: ' + issue,
+  ].join('\n\n'));
+  feedback.textContent = '';
+  window.location.assign(requestUrl.href);
+});
+technicianRequest.querySelector('button[type="submit"]').disabled = false;

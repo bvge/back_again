@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore solar, battery storage and hybrid inverter options for homes and businesses with DG Powerhouse.">
 <title>DG Powerhouse | Solar &amp; Energy Storage</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
 </head>
@@ -12,14 +13,14 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
   <div class="wrap nav">
-    <a class="brand" href="#" aria-label="DG Powerhouse home"><img src="dg-logo.png" width="135" height="188" alt="DG Powerhouse"></a>
+    <a class="brand" href="#" aria-label="DG Powerhouse home"><img src="images/dg-logo.png" width="135" height="188" alt="DG Powerhouse"></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
     <nav id="navigation" aria-label="Main navigation"><a href="#products">Products</a><a href="#solutions">Solutions</a><a href="#resources">Resources</a><a href="#faq">FAQs</a></nav>
     <div class="header-actions">
       <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
         <span class="theme-icon" aria-hidden="true"></span>
       </button>
-      <a class="button small header-cta" href="#quote">Plan my system</a>
+      <a class="button small header-cta" id="technician-open" href="https://wa.me/2348027392157">Hire a technician</a>
     </div>
   </div>
 </header>
@@ -34,7 +35,7 @@
   </button>
   <section id="accessory-cart" class="accessory-cart" aria-labelledby="cart-title" hidden>
     <div class="cart-heading">
-      <h3 id="cart-title">Accessories cart</h3>
+      <h3 id="cart-title">Your cart</h3>
       <button class="cart-close" type="button" aria-label="Close cart">&times;</button>
     </div>
     <ul class="cart-items"></ul>
@@ -47,8 +48,8 @@
   <section class="hero">
     <div class="hero-scene" aria-hidden="true">
       <div class="hero-photo">
-        <img src="hero-house-off.png" alt="" fetchpriority="high">
-        <img class="hero-lights-on" src="hero-house.png" alt="">
+        <img src="images/hero-house-off.png" alt="" fetchpriority="high">
+        <img class="hero-lights-on" src="images/hero-house.png" alt="">
       </div>
     </div>
     <div class="wrap hero-inner">
@@ -68,17 +69,41 @@
       <button aria-pressed="true" data-filter="plan">Solar plans</button><button aria-pressed="false" data-filter="battery">Batteries</button><button aria-pressed="false" data-filter="inverter">Inverters</button><button aria-pressed="false" data-filter="solar">Solar panels</button><button aria-pressed="false" data-filter="accessory">Accessories</button>
     </div>
     <div class="cards">
-      <article class="card" data-category="battery" hidden><div class="product-art" aria-hidden="true"><div class="device battery"></div></div><div class="card-body"><p class="type">BATTERY STORAGE</p><h3>5 kWh lithium battery</h3><p>A starting point for backing up selected household essentials.</p><a href="#quote" data-product="5 kWh lithium battery">Add to enquiry</a></div></article>
-      <article class="card" data-category="inverter" hidden><div class="product-art" aria-hidden="true"><div class="device inverter"></div></div><div class="card-body"><p class="type">HYBRID INVERTER</p><h3>5 kVA hybrid inverter</h3><p>Coordinate compatible solar panels, battery storage and grid power.</p><a href="#quote" data-product="5 kVA hybrid inverter">Add to enquiry</a></div></article>
-      <article class="card" data-category="solar" hidden><div class="product-art" aria-hidden="true"><div class="device panel"></div></div><div class="card-body"><p class="type">SOLAR PANELS</p><h3>Monocrystalline solar panel</h3><p>Generate electricity during daylight for direct use or battery charging.</p><a href="#quote" data-product="Monocrystalline solar panel">Add to enquiry</a></div></article>
-      <article class="card" data-category="battery" hidden><div class="product-art" aria-hidden="true"><div class="device battery large"></div></div><div class="card-body"><p class="type">BATTERY STORAGE</p><h3>10 kWh lithium battery</h3><p>Consider a larger storage configuration for longer backup needs.</p><a href="#quote" data-product="10 kWh lithium battery">Add to enquiry</a></div></article>
+      <article class="card" data-category="battery" hidden>
+        <div class="product-art product-photo addo-photo"><img src="images/addo-5kwh-cutout.png" alt="ADDO 5 kWh LiFePO4 battery" width="2400" height="2400" loading="lazy"></div>
+        <div class="card-body">
+          <p class="type">BATTERY STORAGE</p>
+          <h3>ADDO 5KWH LITHIUM</h3>
+          <p class="product-includes">5 kWh / 48 V LiFePO4 lithium battery<br>5-year warranty<br>Reliable backup performance</p>
+          <p class="product-total" role="status">Total <strong data-unit-price="1300000">&#8358;1,300,000</strong></p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-label="Battery quantity">
+              <button type="button" data-step="-1" aria-label="Decrease ADDO battery quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase ADDO battery quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="ADDO 5 kWh / 48 V LiFePO4 battery" disabled>Add to cart</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-category="inverter" hidden><div class="product-art" aria-hidden="true"><div class="device inverter"></div></div><div class="card-body"><p class="type">HYBRID INVERTER</p><h3>5 kVA hybrid inverter</h3><p>Coordinate compatible solar panels, battery storage and grid power.</p></div></article>
+      <article class="card" data-category="solar" hidden><div class="product-art" aria-hidden="true"><div class="device panel"></div></div><div class="card-body"><p class="type">SOLAR PANELS</p><h3>Monocrystalline solar panel</h3><p>Generate electricity during daylight for direct use or battery charging.</p></div></article>
+      <article class="card" data-category="battery" hidden><div class="product-art" aria-hidden="true"><div class="device battery large"></div></div><div class="card-body"><p class="type">BATTERY STORAGE</p><h3>10 kWh lithium battery</h3><p>Consider a larger storage configuration for longer backup needs.</p></div></article>
       <article class="card" data-category="plan">
-        <div class="product-art" aria-hidden="true"><div class="device plan"></div></div>
+        <div class="product-art essential-backup-photo"><img src="images/kartel-essential-backup.png" alt="K&auml;rtel hybrid inverter, LiFePO4 battery and two solar panels" width="1254" height="1254" loading="lazy" decoding="async"></div>
         <div class="card-body">
           <p class="type">SOLAR PLAN</p>
           <h3>Essential backup</h3>
-          <p>Plan backup for lighting, phone charging and your Wi-Fi router.</p>
-          <a href="#quote" data-product="Essential backup">Add to enquiry</a>
+          <p>The DGPowerhouse Essential Solar Backup Package is designed to keep your everyday essentials powered during electricity outages. Ideal for homes, remote workers and small businesses, it provides clean and stable electricity for your essential appliances, with 10+ hours of backup achievable depending on power consumption.</p>
+          <p class="product-total" role="status">Total <strong data-unit-price="1250000">&#8358;1,250,000</strong></p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-label="Essential backup quantity">
+              <button type="button" data-step="-1" aria-label="Decrease Essential backup quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase Essential backup quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Essential backup" disabled>Add to cart</button>
+          </div>
         </div>
       </article>
       <article class="card" data-category="plan">
@@ -87,7 +112,15 @@
           <p class="type">SOLAR PLAN</p>
           <h3>Home office</h3>
           <p>Cover your laptop, monitor and internet equipment during outages.</p>
-          <a href="#quote" data-product="Home office">Add to enquiry</a>
+          <p class="product-price">Price to confirm</p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-label="Home office quantity">
+              <button type="button" data-step="-1" aria-label="Decrease Home office quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase Home office quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Home office" disabled>Add to cart</button>
+          </div>
         </div>
       </article>
       <article class="card" data-category="plan">
@@ -96,7 +129,15 @@
           <p class="type">SOLAR PLAN</p>
           <h3>Apartment solar</h3>
           <p>Plan around limited panel space and the appliances you use most.</p>
-          <a href="#quote" data-product="Apartment solar">Add to enquiry</a>
+          <p class="product-price">Price to confirm</p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-label="Apartment solar quantity">
+              <button type="button" data-step="-1" aria-label="Decrease Apartment solar quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase Apartment solar quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Apartment solar" disabled>Add to cart</button>
+          </div>
         </div>
       </article>
       <article class="card" data-category="plan">
@@ -105,7 +146,15 @@
           <p class="type">SOLAR PLAN</p>
           <h3>Family home</h3>
           <p>Prioritize lighting, refrigeration and fans across the home.</p>
-          <a href="#quote" data-product="Family home">Add to enquiry</a>
+          <p class="product-price">Price to confirm</p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-label="Family home quantity">
+              <button type="button" data-step="-1" aria-label="Decrease Family home quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase Family home quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Family home" disabled>Add to cart</button>
+          </div>
         </div>
       </article>
       <article class="card" data-category="plan">
@@ -114,7 +163,15 @@
           <p class="type">SOLAR PLAN</p>
           <h3>Extended home backup</h3>
           <p>Plan for longer outages or more appliances running together.</p>
-          <a href="#quote" data-product="Extended home backup">Add to enquiry</a>
+          <p class="product-price">Price to confirm</p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-label="Extended home backup quantity">
+              <button type="button" data-step="-1" aria-label="Decrease Extended home backup quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase Extended home backup quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Extended home backup" disabled>Add to cart</button>
+          </div>
         </div>
       </article>
       <article class="card" data-category="plan">
@@ -123,7 +180,15 @@
           <p class="type">SOLAR PLAN</p>
           <h3>Small shop</h3>
           <p>Build around lighting, point-of-sale equipment and other shop essentials.</p>
-          <a href="#quote" data-product="Small shop">Add to enquiry</a>
+          <p class="product-price">Price to confirm</p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-label="Small shop quantity">
+              <button type="button" data-step="-1" aria-label="Decrease Small shop quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase Small shop quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Small shop" disabled>Add to cart</button>
+          </div>
         </div>
       </article>
       <article class="card" data-category="plan">
@@ -132,7 +197,15 @@
           <p class="type">SOLAR PLAN</p>
           <h3>Business continuity</h3>
           <p>Identify the equipment your team needs to keep working during outages.</p>
-          <a href="#quote" data-product="Business continuity">Add to enquiry</a>
+          <p class="product-price">Price to confirm</p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-label="Business continuity quantity">
+              <button type="button" data-step="-1" aria-label="Decrease Business continuity quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase Business continuity quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Business continuity" disabled>Add to cart</button>
+          </div>
         </div>
       </article>
       <article class="card" data-category="plan">
@@ -141,22 +214,28 @@
           <p class="type">SOLAR PLAN</p>
           <h3>Custom solar system</h3>
           <p>Plan around your equipment, available roof space and desired backup time.</p>
-          <a href="#quote" data-product="Custom solar system">Add to enquiry</a>
+          <p class="product-price">Price to confirm</p>
+          <div class="accessory-cart-actions">
+            <div class="product-quantity" role="group" aria-label="Custom solar system quantity">
+              <button type="button" data-step="-1" aria-label="Decrease Custom solar system quantity" disabled>&minus;</button>
+              <span data-quantity aria-live="polite">1</span>
+              <button type="button" data-step="1" aria-label="Increase Custom solar system quantity" disabled>+</button>
+            </div>
+            <button class="button add-to-cart" type="button" data-cart-product="Custom solar system" disabled>Add to cart</button>
+          </div>
         </div>
       </article>
       <article class="card" data-category="accessory" hidden>
         <div class="product-art product-photo">
-          <img src="distilled-water-25-litres.png" alt="DG Powerhouse distilled water keg labeled 25 litres" loading="lazy" decoding="async">
+          <img src="images/distilled-water-25-litres.png" alt="DG Powerhouse distilled water keg labeled 25 litres" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <p class="type">25 LITRES</p>
           <h3>Distilled water</h3>
-          <p class="product-price" data-unit-price="25000">&#8358;25,000 per keg</p>
           <p class="product-includes">Includes a funnel and a hose.</p>
-          <p class="product-total" role="status">Total <strong>&#8358;25,000</strong></p>
-          <p class="product-quantity-label" id="water-quantity-label">Quantity</p>
+          <p class="product-total" role="status">Total <strong data-unit-price="25000">&#8358;25,000</strong></p>
           <div class="accessory-cart-actions">
-            <div class="product-quantity" role="group" aria-labelledby="water-quantity-label">
+            <div class="product-quantity" role="group" aria-label="Distilled water quantity">
               <button type="button" data-step="-1" aria-label="Decrease distilled water quantity" disabled>&minus;</button>
               <span data-quantity aria-live="polite">1</span>
               <button type="button" data-step="1" aria-label="Increase distilled water quantity" disabled>+</button>
@@ -172,9 +251,8 @@
           <h3>Solar PV cable</h3>
           <p class="product-price">Price to confirm</p>
           <p class="product-includes">Connect solar equipment with cable sized for your installation.</p>
-          <p class="product-quantity-label" id="solar-pv-cable-quantity">Quantity</p>
           <div class="accessory-cart-actions">
-            <div class="product-quantity" role="group" aria-labelledby="solar-pv-cable-quantity">
+            <div class="product-quantity" role="group" aria-label="Solar PV cable quantity">
               <button type="button" data-step="-1" aria-label="Decrease Solar PV cable quantity" disabled>&minus;</button>
               <span data-quantity aria-live="polite">1</span>
               <button type="button" data-step="1" aria-label="Increase Solar PV cable quantity" disabled>+</button>
@@ -185,21 +263,19 @@
       </article>
       <article class="card" data-category="accessory" hidden>
         <div class="product-art product-photo surge-photo">
-          <img src="surge-protector.jpg" alt="CNC YCS6-B AC surge protector" width="3333" height="3333" loading="lazy" decoding="async">
+          <img src="images/surge-protector.jpg" alt="CNC YCS6-B AC surge protector" width="3333" height="3333" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <p class="type">ACCESSORY</p>
           <h3>Surge protector device</h3>
-          <p class="product-price" data-unit-price="15000">&#8358;15,000</p>
           <p class="product-includes">Helps guard against voltage spikes.</p>
           <fieldset class="spd-options" aria-label="Surge protector type">
             <label><input type="radio" name="spd-type" value="AC" checked> AC</label>
             <label><input type="radio" name="spd-type" value="DC"> DC</label>
           </fieldset>
-          <p class="product-total" role="status">Total <strong>&#8358;15,000</strong></p>
-          <p class="product-quantity-label" id="surge-protector-device-quantity">Quantity</p>
+          <p class="product-total" role="status">Total <strong data-unit-price="15000">&#8358;15,000</strong></p>
           <div class="accessory-cart-actions">
-            <div class="product-quantity" role="group" aria-labelledby="surge-protector-device-quantity">
+            <div class="product-quantity" role="group" aria-label="Surge protector quantity">
               <button type="button" data-step="-1" aria-label="Decrease Surge protector device quantity" disabled>&minus;</button>
               <span data-quantity aria-live="polite">1</span>
               <button type="button" data-step="1" aria-label="Increase Surge protector device quantity" disabled>+</button>
@@ -215,9 +291,8 @@
           <h3>Panel mounting kit</h3>
           <p class="product-price">Price to confirm</p>
           <p class="product-includes">Select hardware suited to your panels and roof type.</p>
-          <p class="product-quantity-label" id="panel-mounting-kit-quantity">Quantity</p>
           <div class="accessory-cart-actions">
-            <div class="product-quantity" role="group" aria-labelledby="panel-mounting-kit-quantity">
+            <div class="product-quantity" role="group" aria-label="Panel mounting kit quantity">
               <button type="button" data-step="-1" aria-label="Decrease Panel mounting kit quantity" disabled>&minus;</button>
               <span data-quantity aria-live="polite">1</span>
               <button type="button" data-step="1" aria-label="Increase Panel mounting kit quantity" disabled>+</button>
@@ -239,9 +314,32 @@
     <details><summary>How much battery capacity do I need?</summary><p>Record the power draw and expected runtime for each essential appliance. An installer can use those estimates to account for usable battery capacity and system losses.</p></details>
   </div></div></section>
   <section id="quote" class="section dark"><div class="wrap split"><div><p class="eyebrow"><span></span> SYSTEM ENQUIRY</p><h2>Plan your setup</h2><p class="intro">Create a summary of your power needs to share with your installer.</p></div>
-    <form id="enquiry"><label for="location">City or area</label><input id="location" name="location" required placeholder="e.g. Lagos"><label for="product">Product or system</label><select id="product" name="product"><option>Help me choose a system</option><option>5 kWh lithium battery</option><option>5 kVA hybrid inverter</option><option>Monocrystalline solar panel</option><option>10 kWh lithium battery</option><optgroup label="Solar plans"><option>Essential backup</option><option>Home office</option><option>Apartment solar</option><option>Family home</option><option>Extended home backup</option><option>Small shop</option><option>Business continuity</option><option>Custom solar system</option></optgroup><optgroup label="Accessories"><option>Solar PV cable</option><option>AC surge protector device</option><option>Panel mounting kit</option><option>DC surge protection device</option></optgroup></select><label for="needs">What do you need to power?</label><textarea id="needs" name="needs" required rows="3" placeholder="List your equipment and how long it needs to run."></textarea><button class="button" type="submit">Download enquiry</button><p class="feedback" role="status"></p></form>
+    <form id="enquiry"><label for="location">City or area</label><input id="location" name="location" required placeholder="e.g. Lagos"><label for="product">Product or system</label><select id="product" name="product"><option>Help me choose a system</option><option>ADDO 5 kWh LiFePO4 battery</option><option>5 kVA hybrid inverter</option><option>Monocrystalline solar panel</option><option>10 kWh lithium battery</option><optgroup label="Solar plans"><option>Essential backup</option><option>Home office</option><option>Apartment solar</option><option>Family home</option><option>Extended home backup</option><option>Small shop</option><option>Business continuity</option><option>Custom solar system</option></optgroup><optgroup label="Accessories"><option>Solar PV cable</option><option>AC surge protector device</option><option>Panel mounting kit</option><option>DC surge protection device</option></optgroup></select><label for="needs">What do you need to power?</label><textarea id="needs" name="needs" required rows="3" placeholder="List your equipment and how long it needs to run."></textarea><button class="button" type="submit">Download enquiry</button><p class="feedback" role="status"></p></form>
   </div></section>
+  <dialog id="technician" class="technician-dialog" aria-labelledby="technician-heading">
+    <div class="technician-layout">
+      <div class="technician-photo">
+        <h2 id="technician-heading">Hire a technician</h2>
+      </div>
+      <button class="technician-close" type="button" aria-label="Close technician request" autofocus>&times;</button>
+      <form id="technician-request" method="post">
+        <p class="technician-intro">Tell us where you need help and what’s going on. Review and send your request on WhatsApp.</p>
+        <label for="technician-name">Name</label>
+        <input id="technician-name" name="customerName" autocomplete="name" maxlength="100" required>
+        <label for="technician-phone">Phone number</label>
+        <input id="technician-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" required>
+        <label for="technician-location">Location or address</label>
+        <input id="technician-location" name="address" autocomplete="street-address" maxlength="200" required>
+        <label for="technician-issue">What's going on?</label>
+        <textarea id="technician-issue" name="issue" rows="4" maxlength="600" placeholder="Briefly describe what you think is wrong." required></textarea>
+        <p class="technician-fee"><strong>Call-out fee: &#8358;25,000.</strong> The call-out fee covers the technician visit. Any required repairs and replacement parts are quoted and charged separately.</p>
+        <button class="button" type="submit" disabled>Continue to WhatsApp</button>
+        <p class="feedback" role="status"></p>
+        <noscript><a href="https://wa.me/2348027392157">Contact DG Powerhouse on WhatsApp</a></noscript>
+      </form>
+    </div>
+  </dialog>
 </main>
-<footer class="wrap footer"><a class="brand" href="#"><img src="dg-logo.png" width="135" height="188" alt="DG Powerhouse"></a><p>Solar, battery storage and hybrid inverters.</p><a href="#main">Back to top</a></footer>
+<footer class="wrap footer"><a class="brand" href="#"><img src="images/dg-logo.png" width="135" height="188" alt="DG Powerhouse"></a><p>Solar, battery storage and hybrid inverters.</p><a href="#main">Back to top</a></footer>
 </body>
 </html>

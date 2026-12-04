@@ -181,8 +181,9 @@ nav a:hover, .footer a:hover { text-decoration: underline; }
   .product-photo img { transition: none; }
 }
 .card[data-category="accessory"] .product-art { flex: 0 0 190px; overflow: hidden; }
-.card[data-category="accessory"] h3 { min-block-size: 2.4em; font-size: 1rem; }
-.card[data-category="accessory"] .card-body > p:not(.type):not(.product-price) { font-size: .875rem; }
+.card[data-category="accessory"] h3 { min-block-size: 2.4em; }
+.card:is([data-category="accessory"], [data-category="plan"]) h3 { font-size: 1rem; }
+.card:is([data-category="accessory"], [data-category="plan"]) .card-body > p:not(.type):not(.product-price) { font-size: .875rem; }
 .card .product-price { color: var(--ink); margin-bottom: 4px; font-size: .9375rem; font-weight: 750; }
 .card .product-includes { font-size: .875rem; }
 .card .whatsapp-button { color: white; text-decoration: none; align-self: flex-start; }
@@ -204,6 +205,24 @@ form button:hover { background: #a71f1f; }
 .feedback:empty { display: none; }
 .footer { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding-block: 24px; }
 .footer p { margin: 0; color: var(--muted); }
+.product-art.essential-backup-photo {
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.essential-backup-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (width > 900px) {
+  .cards:has(> .card[data-category="plan"]:not([hidden])) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -213,7 +232,8 @@ form button:hover { background: #a71f1f; }
   .menu { margin-inline-start: auto; }
   .brand img { height: 51px; }
   .menu { display: block; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 5px; padding: 7px 12px; }
-  .header-cta, nav { display: none; }
+  .header-cta { padding-inline: 8px; text-align: center; }
+  nav { display: none; }
   .menu[aria-expanded="true"] + nav { display: grid; position: absolute; top: 100%; inset-inline: 0; background: var(--surface); padding: 12px 18px 20px; gap: 4px; box-shadow: 0 9px 14px #10293820; }
   nav a { padding: 8px; }
   .hero-inner { min-height: 520px; }
@@ -383,3 +403,120 @@ form button:hover { background: #a71f1f; }
 }
 .spd-options label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 .spd-options input { margin: 0; accent-color: var(--link); }
+
+body:has(.technician-dialog[open]) {
+  overflow: hidden;
+}
+
+.technician-dialog {
+  width: min(780px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 80px #0007;
+}
+
+.technician-dialog::backdrop {
+  background: #070e1bc9;
+  backdrop-filter: blur(5px);
+}
+
+.technician-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.technician-photo {
+  display: flex;
+  align-items: flex-end;
+  padding: 26px;
+  background: linear-gradient(0deg, #071220 4%, transparent 68%), url("images/technician-backdrop.jpg") center / cover;
+  background-color: #122638;
+  color: #fff;
+}
+
+.technician-photo h2 {
+  margin: 0;
+  font-size: clamp(25px, 4vw, 39px);
+  line-height: 1.08;
+}
+
+.technician-close {
+  position: absolute;
+  inset: 12px 12px auto auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font: 26px/1 sans-serif;
+  cursor: pointer;
+}
+
+#technician-request {
+  padding: 24px 28px;
+}
+
+#technician-request :is(input, textarea) {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.technician-intro {
+  margin: 0 40px 8px 0;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .technician-dialog[open] {
+    animation: technician-enter 220ms ease-out;
+  }
+
+  @keyframes technician-enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (max-width: 620px) {
+  .technician-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .technician-photo {
+    min-height: 156px;
+    padding: 18px;
+    background-position: center, center 37%;
+  }
+
+  #technician-request {
+    padding: 18px;
+  }
+
+  .technician-intro {
+    margin-right: 0;
+  }
+}
+
+.technician-fee {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.product-art.addo-photo {
+  background:
+    linear-gradient(110deg, transparent 35%, rgb(86 84 76 / 20%)),
+    linear-gradient(180deg, #e4e4e2, #dadad8 54%, #c8c9c4);
+}
