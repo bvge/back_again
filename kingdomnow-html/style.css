@@ -868,3 +868,10 @@
   height: auto;
   transform-origin: top left;
 }
+
+.footer-contact h3 a, .footer-mail a{display:inline;margin:0}
+
+#services .section-heading .eyebrow {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+}
