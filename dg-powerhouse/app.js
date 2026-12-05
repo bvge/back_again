@@ -217,72 +217,38 @@ document.querySelectorAll('[data-cart-product]').forEach(button => {
 
 async function createPlanShareImage(details) {
   const logo = details.querySelector('.dgcompact1-logo');
-  await logo.decode();
+  await Promise.all([logo.decode(), document.fonts.ready]);
 
-  const canvas = document.createElement('canvas');
-  canvas.width = 800;
-  canvas.height = 790;
+  const canvas = await htmlToImage.toCanvas(details, {
+    width: details.offsetWidth,
+    height: details.scrollHeight + details.offsetHeight - details.clientHeight,
+    pixelRatio: 2,
+    style: {
+      position: 'relative',
+      inset: 'auto',
+      margin: '0',
+      maxHeight: 'none',
+      overflow: 'hidden',
+    },
+  });
+
   const context = canvas.getContext('2d');
-  const write = (content, x, y, size = 24, color = '#14283d', weight = 500) => {
-    context.font = `${weight} ${size}px system-ui, sans-serif`;
-    context.fillStyle = color;
-    context.fillText(content, x, y);
-  };
-
-  context.fillStyle = '#f7fbff';
-  context.fillRect(0, 0, 800, 790);
-  context.fillStyle = '#102842';
-  context.fillRect(0, 0, 800, 148);
-  const logoHeight = 100;
-  const logoWidth = logoHeight * logo.naturalWidth / logo.naturalHeight;
-  context.drawImage(logo, 40, 24, logoWidth, logoHeight);
-  write(details.querySelector('h2').textContent, 64 + logoWidth, 88, 42, '#fff', 800);
-
-  const summary = details.querySelector('[data-plan-description]').textContent;
-  let line = '';
-  let y = 196;
-  context.font = '500 24px system-ui, sans-serif';
-  for (const word of summary.trim().split(/\s+/)) {
-    const nextLine = line ? `${line} ${word}` : word;
-    if (context.measureText(nextLine).width > 720) {
-      write(line, 40, y);
-      y += 33;
-      line = word;
-    } else {
-      line = nextLine;
-    }
-  }
-  write(line, 40, y);
-  const groupsY = y + 30;
-  const groups = Array.from(details.querySelectorAll('.dgcompact1-groups section'));
-  const groupsHeight = 62 + Math.max(...groups.map(group => group.querySelectorAll('li').length)) * 28;
-  groups.forEach((group, index) => {
-    const x = index === 0 ? 40 : 430;
-    context.fillStyle = '#eaf3fa';
-    context.fillRect(x, groupsY, index === 0 ? 374 : 330, groupsHeight);
-    write(group.querySelector('h3').textContent, x + 18, groupsY + 35, 24, '#102842', 750);
-    group.querySelectorAll('li').forEach((item, row) => {
-      write(`•  ${item.textContent}`, x + 18, groupsY + 72 + row * 28, 21);
-    });
-  });
-
-  const badgesY = groupsY + groupsHeight + 15;
-  details.querySelectorAll('.dgcompact1-badge').forEach((badge, index) => {
-    const x = index === 0 ? 40 : 430;
-    context.fillStyle = index === 0 ? '#15546c' : '#35416a';
-    context.fillRect(x, badgesY, index === 0 ? 374 : 330, 55);
-    write(badge.getAttribute('aria-label'), x + 18, badgesY + 35, 21, '#fff', 700);
-  });
-  const phone = details.querySelector('.dgcompact1-contact strong').textContent;
-  write(`Call or WhatsApp ${phone}`, 40, badgesY + 95, 23, '#102842', 700);
-
-  const cropped = document.createElement('canvas');
-  cropped.width = canvas.width;
-  cropped.height = badgesY + 128;
-  cropped.getContext('2d').drawImage(canvas, 0, 0);
+  const aspectRatio = logo.naturalWidth / logo.naturalHeight;
+  const watermarkHeight = Math.min(canvas.width * 0.58 / aspectRatio, canvas.height * 0.62);
+  const watermarkWidth = watermarkHeight * aspectRatio;
+  context.save();
+  context.globalAlpha = 0.13;
+  context.drawImage(
+    logo,
+    (canvas.width - watermarkWidth) / 2,
+    (canvas.height - watermarkHeight) / 2,
+    watermarkWidth,
+    watermarkHeight,
+  );
+  context.restore();
 
   return new Promise((resolve, reject) => {
-    cropped.toBlob(blob => {
+    canvas.toBlob(blob => {
       if (blob) resolve(blob);
       else reject(new Error('Could not create plan image'));
     }, 'image/png');
