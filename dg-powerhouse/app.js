@@ -227,6 +227,8 @@ async function createPlanShareImage(details) {
       position: 'relative',
       inset: 'auto',
       margin: '0',
+      // The dialog's viewport-based limit would shrink it again inside the export.
+      maxWidth: 'none',
       maxHeight: 'none',
       overflow: 'hidden',
     },
