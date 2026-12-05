@@ -240,7 +240,7 @@ nav a:hover, .footer a:hover { text-decoration: underline; }
   color: #d1fcff;
 }
 .dgcompact1-backup svg { filter: drop-shadow(0 0 5px #68e7fa85); }
-.dgcompact1-warranty { background: linear-gradient(105deg, #102842, #35416a); color: #e1e6ff; }
+.dgcompact1-warranty, .dgcompact1-solar { background: linear-gradient(105deg, #102842, #35416a); color: #e1e6ff; }
 .dgcompact1-contact { display: flex; flex-wrap: wrap; gap: 7px; }
 .dgcompact1-contact p { flex-basis: 100%; margin: 0; font-size: .875rem; }
 .dgcompact1-contact :is(a, button) { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--link); font-size: .8125rem; font-weight: 750; text-decoration: none; }
