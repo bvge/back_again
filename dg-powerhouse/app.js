@@ -268,6 +268,22 @@ document.querySelectorAll('.plan-read-more').forEach(readMore => {
   readMore.addEventListener('click', () => details.showModal());
   details.querySelector('.dgcompact1-close').addEventListener('click', () => details.close());
 
+  const isBackdrop = event => {
+    if (event.target !== details) return false;
+    const { left, right, top, bottom } = details.getBoundingClientRect();
+    return event.clientX < left || event.clientX >= right
+      || event.clientY < top || event.clientY >= bottom;
+  };
+
+  let pressedBackdrop = false;
+  details.addEventListener('pointerdown', event => {
+    pressedBackdrop = isBackdrop(event);
+  });
+  details.addEventListener('click', event => {
+    if (pressedBackdrop && isBackdrop(event)) details.close();
+    pressedBackdrop = false;
+  });
+
   const share = details.querySelector('.dgcompact1-share');
   const shareStatus = details.querySelector('.dgcompact1-share-status');
   share.addEventListener('click', async () => {
