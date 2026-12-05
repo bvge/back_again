@@ -78,6 +78,7 @@ setupCarousel(
 );
 
 const galleryPhotos = [
+  { src: 'images/mamaniks1.jpeg', alt: 'Dining area beside a kitchen with dark cabinets and wood-look floors' },
   { src: 'images/IMG-20261124-WA0001.jpg', alt: 'Kitchenette with gray cabinets and a stainless steel refrigerator' },
   { src: 'images/IMG-20261124-WA0002.jpg', alt: 'Room with a green accent wall and wood-look flooring' },
   { src: 'images/IMG-20261124-WA0003.jpg', alt: 'Hallway with colorful doors and a wall mural' },
