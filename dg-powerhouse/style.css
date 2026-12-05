@@ -191,12 +191,16 @@ nav a:hover, .footer a:hover { text-decoration: underline; }
 .dgcompact1-header {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
   min-height: clamp(110px, 26vw, 148px);
   padding: 18px clamp(14px, 4vw, 22px);
   background: linear-gradient(90deg, #07182cf5, #07182c7d 72%, #07182c20), var(--dgcompact1-photo) center 47% / cover #07182c;
   color: #fff;
 }
+.dgcompact1-logo { display: block; width: 46px; height: auto; }
 .dgcompact1 h2 { max-width: 16ch; margin: 0; font-size: clamp(1.35rem, 4.5vw, 1.85rem); line-height: 1.06; }
 .dgcompact1-close {
   position: absolute;
@@ -239,8 +243,9 @@ nav a:hover, .footer a:hover { text-decoration: underline; }
 .dgcompact1-warranty { background: linear-gradient(105deg, #102842, #35416a); color: #e1e6ff; }
 .dgcompact1-contact { display: flex; flex-wrap: wrap; gap: 7px; }
 .dgcompact1-contact p { flex-basis: 100%; margin: 0; font-size: .875rem; }
-.dgcompact1-contact a { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; color: var(--link); font-size: .8125rem; font-weight: 750; text-decoration: none; }
-.dgcompact1-contact a:hover { background: var(--tint); }
+.dgcompact1-contact :is(a, button) { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--link); font-size: .8125rem; font-weight: 750; text-decoration: none; }
+.dgcompact1-contact :is(a, button):hover { background: var(--tint); }
+.dgcompact1-share-status:empty { display: none; }
 .card h3, .use-cases h3 { line-height: 1.2; margin: 5px 0; }
 .card p { margin: 5px 0 15px; color: var(--muted); }
 .card .type { color: var(--card-label, var(--card-accent)); font-size: .78rem; font-weight: 750; letter-spacing: .085em; margin: 0 0 5px; }
