@@ -90,7 +90,7 @@
       <article class="card" data-category="solar" hidden><div class="product-art" aria-hidden="true"><div class="device panel"></div></div><div class="card-body"><p class="type">SOLAR PANELS</p><h3>Monocrystalline solar panel</h3><p>Generate electricity during daylight for direct use or battery charging.</p></div></article>
       <article class="card" data-category="battery" hidden><div class="product-art" aria-hidden="true"><div class="device battery large"></div></div><div class="card-body"><p class="type">BATTERY STORAGE</p><h3>10 kWh lithium battery</h3><p>Consider a larger storage configuration for longer backup needs.</p></div></article>
       <article class="card" data-category="plan">
-        <div class="product-art essential-backup-photo"><img src="images/kartel-essential-backup.png" alt="K&auml;rtel hybrid inverter, LiFePO4 battery and two solar panels" width="1254" height="1254" loading="lazy" decoding="async"></div>
+        <div class="product-art solar-plan-photo"><img src="images/kartel-essential-backup.png" alt="K&auml;rtel hybrid inverter, LiFePO4 battery and two solar panels" width="1254" height="1254" loading="lazy" decoding="async"></div>
         <div class="card-body">
           <p class="type">SOLAR PLAN</p>
           <h3>Essential backup</h3>
@@ -107,29 +107,12 @@
         </div>
       </article>
       <article class="card" data-category="plan">
-        <div class="product-art" aria-hidden="true"><div class="device plan"></div></div>
-        <div class="card-body">
-          <p class="type">SOLAR PLAN</p>
-          <h3>Home office</h3>
-          <p>Cover your laptop, monitor and internet equipment during outages.</p>
-          <p class="product-price">Price to confirm</p>
-          <div class="accessory-cart-actions">
-            <div class="product-quantity" role="group" aria-label="Home office quantity">
-              <button type="button" data-step="-1" aria-label="Decrease Home office quantity" disabled>&minus;</button>
-              <span data-quantity aria-live="polite">1</span>
-              <button type="button" data-step="1" aria-label="Increase Home office quantity" disabled>+</button>
-            </div>
-            <button class="button add-to-cart" type="button" data-cart-product="Home office" disabled>Add to cart</button>
-          </div>
-        </div>
-      </article>
-      <article class="card" data-category="plan">
-        <div class="product-art" aria-hidden="true"><div class="device plan"></div></div>
+        <div class="product-art solar-plan-photo"><img src="images/apartment-solar.png" alt="3.3 kVA hybrid inverter, 5.12 kWh LiFePO4 battery and four 650 W solar panels" width="1254" height="1254" loading="lazy" decoding="async"></div>
         <div class="card-body">
           <p class="type">SOLAR PLAN</p>
           <h3>Apartment solar</h3>
           <p>Plan around limited panel space and the appliances you use most.</p>
-          <p class="product-price">Price to confirm</p>
+          <p class="product-total" role="status">Total <strong data-unit-price="2200000">&#8358;2,200,000</strong></p>
           <div class="accessory-cart-actions">
             <div class="product-quantity" role="group" aria-label="Apartment solar quantity">
               <button type="button" data-step="-1" aria-label="Decrease Apartment solar quantity" disabled>&minus;</button>
@@ -314,7 +297,7 @@
     <details><summary>How much battery capacity do I need?</summary><p>Record the power draw and expected runtime for each essential appliance. An installer can use those estimates to account for usable battery capacity and system losses.</p></details>
   </div></div></section>
   <section id="quote" class="section dark"><div class="wrap split"><div><p class="eyebrow"><span></span> SYSTEM ENQUIRY</p><h2>Plan your setup</h2><p class="intro">Create a summary of your power needs to share with your installer.</p></div>
-    <form id="enquiry"><label for="location">City or area</label><input id="location" name="location" required placeholder="e.g. Lagos"><label for="product">Product or system</label><select id="product" name="product"><option>Help me choose a system</option><option>ADDO 5 kWh LiFePO4 battery</option><option>5 kVA hybrid inverter</option><option>Monocrystalline solar panel</option><option>10 kWh lithium battery</option><optgroup label="Solar plans"><option>Essential backup</option><option>Home office</option><option>Apartment solar</option><option>Family home</option><option>Extended home backup</option><option>Small shop</option><option>Business continuity</option><option>Custom solar system</option></optgroup><optgroup label="Accessories"><option>Solar PV cable</option><option>AC surge protector device</option><option>Panel mounting kit</option><option>DC surge protection device</option></optgroup></select><label for="needs">What do you need to power?</label><textarea id="needs" name="needs" required rows="3" placeholder="List your equipment and how long it needs to run."></textarea><button class="button" type="submit">Download enquiry</button><p class="feedback" role="status"></p></form>
+    <form id="enquiry"><label for="location">City or area</label><input id="location" name="location" required placeholder="e.g. Lagos"><label for="product">Product or system</label><select id="product" name="product"><option>Help me choose a system</option><option>ADDO 5 kWh LiFePO4 battery</option><option>5 kVA hybrid inverter</option><option>Monocrystalline solar panel</option><option>10 kWh lithium battery</option><optgroup label="Solar plans"><option>Essential backup</option><option>Apartment solar</option><option>Family home</option><option>Extended home backup</option><option>Small shop</option><option>Business continuity</option><option>Custom solar system</option></optgroup><optgroup label="Accessories"><option>Solar PV cable</option><option>AC surge protector device</option><option>Panel mounting kit</option><option>DC surge protection device</option></optgroup></select><label for="needs">What do you need to power?</label><textarea id="needs" name="needs" required rows="3" placeholder="List your equipment and how long it needs to run."></textarea><button class="button" type="submit">Download enquiry</button><p class="feedback" role="status"></p></form>
   </div></section>
   <dialog id="technician" class="technician-dialog" aria-labelledby="technician-heading">
     <div class="technician-layout">
