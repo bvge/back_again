@@ -188,7 +188,7 @@
   margin-top: 24px;
   padding: 20px 16px;
   color: var(--navy);
-  font-size: clamp(9.1px, 1.56vw, 13px);
+  font-size: clamp(15px, 2vw, 18px);
   font-weight: 700;
   text-align: center;
 }
