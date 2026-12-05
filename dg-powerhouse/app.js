@@ -215,6 +215,17 @@ document.querySelectorAll('[data-cart-product]').forEach(button => {
   });
 });
 
+const backupDetails = document.getElementById('essential-backup-details');
+if (typeof backupDetails.showModal === 'function') {
+  const summary = document.getElementById('essential-backup-summary');
+  const readMore = document.getElementById('essential-backup-open');
+  document.getElementById('essential-backup-description').textContent = summary.textContent;
+  summary.classList.add('plan-summary');
+  readMore.hidden = false;
+  readMore.addEventListener('click', () => backupDetails.showModal());
+  document.getElementById('essential-backup-close').addEventListener('click', () => backupDetails.close());
+}
+
 const technicianDialog = document.getElementById('technician');
 const technicianOpen = document.getElementById('technician-open');
 const technicianClose = technicianDialog.querySelector('.technician-close');
